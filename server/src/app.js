@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { env } from "./config/env.js";
+import { notFoundMiddleware } from "./middlewares/notFound.middleware.js";
+import { errorMiddleware } from "./middlewares/error.middleware.js";
 
 const app = express();
 
@@ -14,5 +16,8 @@ app.get("/api/v1/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
